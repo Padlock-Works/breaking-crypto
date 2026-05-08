@@ -1,0 +1,115 @@
+# RSA Weak Primes - Requirements
+
+Python libraries required for RSA weak primes exploitation.
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+## Dependencies
+
+### Core Libraries
+- **sympy** - Symbolic mathematics, factorization, number theory
+- **pycryptodome** - Cryptographic primitives for Python
+
+### Optional Libraries
+- **gmpy2** - Fast arbitrary precision arithmetic (optional, for performance)
+- **factordb-python** - Query FactorDB for precomputed factorizations (optional)
+
+## Specific Versions
+
+The scripts have been tested with:
+- Python 3.8+
+- sympy 1.12+
+- pycryptodome 3.17+
+
+## Installation Steps
+
+### 1. Create Virtual Environment (Recommended)
+```bash
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
+
+### 2. Install Requirements
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Optional: Install Performance Libraries
+```bash
+pip install gmpy2 factordb-python
+```
+
+## Usage
+
+All scripts require only the core libraries. To run the examples:
+
+```bash
+# Basic RSA decryption
+python3 weak_primes_rsa.py
+
+# GCD attack on shared primes
+python3 gcd_shared_primes.py
+
+# Fermat factorization
+python3 fermat_factorization.py
+```
+
+## Troubleshooting
+
+### ImportError: No module named 'sympy'
+```bash
+pip install sympy
+```
+
+### ImportError: No module named 'Crypto'
+```bash
+pip install pycryptodome
+```
+
+### Performance Issues
+If factorization is slow, install gmpy2:
+```bash
+pip install gmpy2
+```
+
+Note: gmpy2 requires gcc/build-essential on Linux or Visual Studio on Windows.
+
+## System Requirements
+
+- **RAM:** 2GB minimum (4GB+ recommended for large factorizations)
+- **CPU:** Modern multi-core processor recommended
+- **Disk:** 500MB free space for dependencies
+
+## Linux/Mac Installation
+
+```bash
+# Install build tools (if needed)
+sudo apt-get install build-essential python3-dev  # Debian/Ubuntu
+brew install libgmp mpfr mpc  # macOS with Homebrew
+
+# Create and activate virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+## Windows Installation
+
+```bash
+# Create and activate virtual environment
+python -m venv venv
+venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+---
+
+**Last Updated:** 2026-05-08
