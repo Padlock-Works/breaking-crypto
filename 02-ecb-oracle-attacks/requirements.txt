@@ -1,0 +1,3 @@
+# ECB Oracle Attacks - Requirements
+
+pycryptodome>=3.17

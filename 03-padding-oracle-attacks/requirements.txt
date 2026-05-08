@@ -1,0 +1,3 @@
+# Padding Oracle Attacks - Requirements
+
+pycryptodome>=3.17
