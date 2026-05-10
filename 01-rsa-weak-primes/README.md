@@ -2,7 +2,7 @@
 
 ## Overview
 
-RSA security relies on the computational difficulty of factoring large numbers into their prime components. When primes are poorly generated, reused, or predictable, attackers can exploit these weaknesses to recover the private key.
+RSA security relies on the computational difficulty of factoring large numbers into their prime components. When primes are poorly generated, reused, or predictable, attackers can exploit these weaknesses to recover the private key and decrypt messages.
 
 ## Vulnerabilities Covered
 
@@ -19,6 +19,11 @@ When p and q are very close in value, Fermat's factorization method can quickly 
 
 ### 4. Small Prime Factors
 When primes contain small factors or are not actually prime, factorization becomes trivial.
+
+### 5. Online Factorization Databases
+For semi-weak primes or previously factored numbers, online databases like **FactorDB** can be used to look up existing factorizations.
+
+**Clue**: Check [FactorDB](https://factordb.com/) to see if your modulus has already been factored!
 
 ## Mathematical Concepts
 
@@ -39,7 +44,7 @@ Where:
 ## Tools Used
 
 - **sympy** - For factorization (sympy.ntheory.factorint)
-- **FactorDB** - Online factorization database for large numbers
+- **FactorDB** - Online factorization database for large numbers (https://factordb.com/)
 - **Python** - Script automation
 
 ## Exploit Scripts
@@ -51,54 +56,51 @@ Factors n and decrypts the ciphertext.
 python3 weak_primes_rsa.py
 ```
 
-### 2. GCD Attack on Shared Primes (gcd_shared_primes.py)
-Extracts shared primes from multiple RSA keys.
+**Example Parameters**:
+- p = 205237461320000835821812139013267110933
+- q = 214102333408513040694153189550512987959
+- n = 43941819371451617899582143885098799360907134939870946637129466519309346255747
 
-```bash
-python3 gcd_shared_primes.py
-```
+This n can be factored using online tools like FactorDB for quick reference.
 
-### 3. Fermat Factorization (fermat_factorization.py)
-Factors n when p and q are very close together.
+### 2. Fermat Factorization
+Exploits primes that are close together.
 
 ```bash
 python3 fermat_factorization.py
 ```
 
-## Learning Path
+### 3. GCD Shared Prime Attack
+Finds shared primes between multiple RSA moduli.
 
-1. **Understand RSA Math**: Study how primes combine to create the modulus
-2. **Learn Factorization Methods**: Explore trial division, Fermat's method, Pollard's rho
-3. **Practice Exploitation**: Run the exploit scripts with sample keys
-4. **Advanced**: Combine with other weaknesses (small e, common moduli)
-
-## Challenge Example
-
-**Given:**
-```
-Public Key: n = 43941819371451617899582143885098799360907134939870946637129466519309346255747
-Exponent: e = 65537
-Ciphertext: c = 9002431156311360251224219512084136121048022631163334079215596223698721862766
+```bash
+python3 gcd_shared_prime.py
 ```
 
-**Task**: Recover the plaintext message
+## How to Run
 
-## Key Takeaways
+1. **Install dependencies**:
+   ```bash
+   pip install sympy
+   ```
 
-✅ Always use cryptographically secure random number generators (os.urandom, secrets module)  
-✅ Ensure primes are actually prime and large (2048+ bits for RSA-2048)  
-✅ Never reuse primes across different keys  
-✅ Use established libraries (OpenSSL, libsodium) instead of implementing RSA yourself  
-✅ Consider using RSA with OAEP padding to prevent mathematical attacks  
+2. **Run the exploit**:
+   ```bash
+   python3 weak_primes_rsa.py
+   ```
+
+3. **Expected output**: Decrypted plaintext message
+
+## Prevention
+
+- Use cryptographically secure random number generators
+- Ensure p and q are sufficiently large and random
+- Regularly rotate keys
+- Use established cryptographic libraries (OpenSSL, Bouncy Castle, libsodium)
+- Never reuse prime components across multiple keys
 
 ## References
 
-- "P's and Q's: Factoring RSA Moduli" - Ross Anderson & Serge Vaudenay
-- Fermat's Factorization Method
-- GCD-based factorization attacks
-
----
-
-**Status**: Ready for exploitation  
-**Difficulty**: Medium  
-**Time to Complete**: 30-45 minutes
+- RSA Algorithm: https://en.wikipedia.org/wiki/RSA_(cryptosystem)
+- FactorDB: https://factordb.com/
+- Fermat's Factorization Method: https://en.wikipedia.org/wiki/Fermat%27s_factorization_method
